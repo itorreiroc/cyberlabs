@@ -87,7 +87,7 @@ De nuevo, observado el listado de archivo de `C:\Users\IEUser\Desktop` encontram
 
 Respuesta: LogFile.log
 
-![Ejercicios 3 4 y 5 Listado directo c:\Users\IEUser\Desktop](images/PCAP2_flujo_TCP)
+![Ejercicios 3 4 y 5 Listado directorio c:\Users\IEUser\Desktop](images/PCAP2_flujo_TCP.png)
 
 ## Conclusión:
 El análisis del tráfico de red ha permitido reconstruir una actividad de acceso remoto y transferencia de archivos 
