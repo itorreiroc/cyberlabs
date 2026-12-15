@@ -166,7 +166,7 @@ Fail2ban lee los logs y los enfrenta contra los filtros que fail2ban tiene para 
 
 Los filtros contienen expresiones regulares que permiten identificar los eventos de autenticación sospechosos. Fail2ban en su versión 1.1.1 incluye 96 filtros distintos para servicios como `sshd` `nginx` `apache` `dovecot` y muchos más en el directorio `/etc/fail2ban/filter.d/`
 
-Por ejemplo, `sshd` puede generar un log de error tipo `sshd-session[15520]: banner exchange: Connection from ... port 4182: invalid format` Fail2ban analiza el mensaje, identifica mediante el filtro que se trata de un fallo de autenticación y extrae la dirección IP. El filtro utiliza diferentes patrones de expresiones regulares porque OpenSSH genera mensajes distintos según el tipo de autenticación y motivo de rechazo. 
+Por ejemplo, `sshd` puede generar un log de error tipo `Invalid user root from ... port 52476` Fail2ban analiza el mensaje, identifica mediante el filtro que se trata de un fallo de autenticación y extrae la dirección IP. El filtro utiliza diferentes patrones de expresiones regulares porque OpenSSH genera mensajes distintos según el tipo de autenticación y motivo de rechazo. 
 
 Los filtros, como el de `sshd` disponen de diferentes niveles de detección:
 `normal`: detección convencional
