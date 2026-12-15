@@ -40,16 +40,16 @@ The main objective is to explore Linux internals, understand network protocols, 
 
 ### Network Analysis
 
-- [Wireshark – BTJA exercises](.network-analysis/BTJA/wireshark/ejercicio-BTJA/)
-- [tcpdump – BTJA exercises](.network-analysis/BTJA/tcpdump/)
+- [Wireshark – BTJA exercises](network-analysis/BTJA/wireshark/ejercicio-BTJA/)
+- [tcpdump – BTJA exercises](network-analysis/BTJA/tcpdump/)
 
 ### Network Security
 
-- [Netfilter and nftables](.network-security/nftables/)
+- [Netfilter and nftables](network-security/nftables/)
 
 ### Host Security
 
-- [Fail2ban](.host-security/fail2ban/)
+- [Fail2ban](host-security/fail2ban/)
 
 ## Technical Environment
 
