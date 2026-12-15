@@ -49,10 +49,10 @@ Adicionalmente a los archivos `.local` para `jail.conf` o `fail2ban.conf`, puede
 
 El orden de procesamiento de los archivos es el siguiente:
 
-`jail.conf`
-`jail.d/*.conf`
-`jail.local`
-`jail.d/*.local`
+- `jail.conf`
+- `jail.d/*.conf`
+- `jail.local`
+- `jail.d/*.local`
 
 Como hemos dicho, se procesan primero los archivos `.conf` y luego los archivos personalizados `.local`.
 
@@ -253,7 +253,7 @@ Para eliminar el bloqueo ejecutamos:
 sudo fail2ban-client set sshd unbanip 192.0.2.15
 ```
 
-![fail2ban unban](images/fail2ban-unban)
+![fail2ban unban](images/fail2ban-unban.png)
 
 En la captura podemos ver como la dirección IP ya no esta en la regla de la tabla.
 
