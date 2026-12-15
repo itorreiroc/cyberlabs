@@ -1,4 +1,4 @@
-# Integración de Fail2Ban 
+# Introducción a Fail2Ban 
 Fail2ban es una herramienta IPS (Intrusion Prevention System) open source diseñada para proteger sistemas Linux/Unix expuestos a ataques de fuerza bruta, consultando fuentes de registros de eventos y tomando medidas como bloquear direcciones IP temporalmente. 
 Es ideal para proteger servicios que usan SSH, HTTP, FTP etc.
 
