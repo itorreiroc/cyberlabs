@@ -176,14 +176,13 @@ Los filtros, como el de `sshd` disponen de diferentes niveles de detección:
 
 ![Extracto de sshd.conf](images/sshd.conf.png)
 
-Otra nota interesante sobre el filtro `sshd` es el campo `publickey=nofail` de esta manera, los fallos de clave pública para usuarios válidos no se contabilizan como fallos, mientras que los intentos contra usuarios inexistentes sí pueden contabilizarse como tal. Aun con esto, Fail2ban también es útil para sistema con autenticación con clave pública ya que reduce el ruido y permite ahorrar recursos.
-
+Otra nota interesante sobre el filtro `sshd` es el campo `publickey=nofail` que viene configurado por defecto y evita contabilizar los fallos de autenticación mediante clave pública como fallos de autenticación. Sin embargo, cuando se intenta acceder con un usuario inexistente, OpenSSH genera un evento independiente Invalid user, que sí coincide con uno de los patrones del filtro y puede incrementar el contador de Fail2ban.
 
 ![Extracto de sshd.conf](images/fail2ban-client-status-sshd.png)
 
 ### El sistema de `backend`
 
-El backend es el sistema desede el que fail2ban obtiene los registros, en nuestro caso `systemd-journald`. Podemos ver los logs de `sshd` con `journalctl`
+El backend es el sistema desde el que fail2ban obtiene los registros, en nuestro caso `systemd-journald`. Podemos ver los logs de `sshd` con `journalctl`
 
 ```bash
 sudo journalctl -u ssh.service -n 15
@@ -218,7 +217,7 @@ Existen varias categorias de `actions`:
 
 **Firewall (ban)**: Bloquean el tráfico desde una IP, tenemos que usar la coincidente con el sistema de firewall que usemos. En nuestro caso utilizamos la acción `nftables`, que permite aplicar los bloqueos mediante conjuntos dinámicos del firewall. La variante `nftables[type=allports]` permite bloquear todos los puertos de la dirección IP afectada.
 
-**Notificaciones**: Envia alertas por mail.
+**Notificaciones**: Envía alertas por mail.
 
 **Informes/Reporting**: Comparten la dirección IP atacante con servicios de blocklist como abuseipdb.
 
@@ -267,7 +266,7 @@ addr6-set-sshd
 ```
 El primero almacena direcciones IPv4 y el segundo direcciones IPv6.
 
-Esta es otra de de las ventajas de `nftables`: podemos almacenar múltiples direcciones en un conjunto y comprobar su pertenencia sin tener que crear una regla independiente por cada dirección IP.
+Esta es otra de las ventajas de `nftables`: podemos almacenar múltiples direcciones en un conjunto y comprobar su pertenencia sin tener que crear una regla independiente por cada dirección IP.
 
 Cuando una dirección IP alcanza el umbral de fallos, Fail2ban ejecuta una acción equivalente a:
 
@@ -311,7 +310,7 @@ sudo tail -f /var/log/auth.log
 
 ![Ejemplo rsyslog](images/ssh-login-success-rsyslog.png)
 
-Al igual que en el ejemplo, rsyslog registra el evento correctamente de la `facility` auth. `rsyslog` recibe los eventos reenviados por `systemd-journald` mediante el socket Unix `/run/systemd/journal/syslog`, proporcionado por `syslog.socket`. Esta comunicación está habilitada mediante la directiva `ForwardToSyslog=yes` en la configuración de journald. `rsyslog` recibe los mensajes a través del módulo `imuxsock` y los distribuye conforme a sus reglas de configuración, almacenándolos en `/var/log/auth.log`.
+Al igual que en el ejemplo, rsyslog registra el evento correctamente de las `facility` auth y authpriv. `rsyslog` recibe los eventos reenviados por `systemd-journald` mediante el socket Unix `/run/systemd/journal/syslog`, proporcionado por `syslog.socket`. Esta comunicación está habilitada mediante la directiva `ForwardToSyslog=yes` en la configuración de journald. `rsyslog` recibe los mensajes a través del módulo `imuxsock` y los distribuye conforme a sus reglas de configuración, almacenándolos en `/var/log/auth.log`.
 
 Es importante destacar que Fail2ban utiliza directamente `systemd-journald` mediante su backend systemd, por lo que no depende de `rsyslog` ni de los ficheros tradicionales de registro.
 
