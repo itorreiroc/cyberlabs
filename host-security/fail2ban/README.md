@@ -74,7 +74,7 @@ Los archivos de configuración pueden incluir a otros archivos de configuración
 
 Existen sintaxis más complejas que están fuera del alcance de esta práctica.
 
-## Comprobar ajustes y el servicio SSH
+### Comprobar ajustes y el servicio SSH
 Antes de meternos con el propio Fail2Ban, vamos a hacer algunas comprobaciones del demonio SSH `sshd`.
 
 ```bash
@@ -93,7 +93,7 @@ sudo ss -ltnp | grep sshd
 
 ![Comprobando el puerto](images/ss-ltnp.png)
 
-## Configuración inicial
+### Configuración inicial
 Creamos el archivo de configuración en `/etc/fail2ban/jail.local`
 
 ```text
@@ -131,13 +131,13 @@ filter = sshd
 backend = systemd
 ```
 
-**`ignoreip`** Indicamos direcciones IP excluidas, en este caso localhost tanto en IPv4 o IPv6, también es posible incluir otras direcciones de confianza.
-**`bantime`** Duración del baneo.
-**`findtime`** Intervalo durante el que se contabilizan los fallos.
-**`maxretry`** Intentos máximos fallidos para provocar un bloqueo.
-**`banaction`** Utiliza `nftables` para aplicar los bloqueos.
-**`port`** El puerto de escucha, en este caso de la jaula `sshd`
-**`backend`** Sistema sobre el que se apoya fail2ban para comprobar los registros de autenticación, lo dejamos en systemd para que use journald.
+- **`ignoreip`** Indicamos direcciones IP excluidas, en este caso localhost tanto en IPv4 o IPv6, también es posible incluir otras direcciones de confianza.
+- **`bantime`** Duración del baneo.
+- **`findtime`** Intervalo durante el que se contabilizan los fallos.
+- **`maxretry`** Intentos máximos fallidos para provocar un bloqueo.
+- **`banaction`** Utiliza `nftables` para aplicar los bloqueos.
+- **`port`** El puerto de escucha, en este caso de la jaula `sshd`
+- **`backend`** Sistema sobre el que se apoya fail2ban para comprobar los registros de autenticación, lo dejamos en systemd para que use journald.
 
 Una vez creado el archivo `jail.local` comprobamos que es correcto con:
 
@@ -158,7 +158,8 @@ sudo fail2ban-client status sshd
 ![Fail2ban-client status](images/fail2ban-client-status.png)
 
 
-## Funcionamiento interno de Fail2ban
+## Funcionamiento de Fail2ban
+
 ### Los filtros
 Lo más importante, fail2ban no analiza paquetes ni conexiones, trabaja sobre los eventos que generan los servicios.
 
@@ -169,10 +170,10 @@ Los filtros contienen expresiones regulares que permiten identificar los eventos
 Por ejemplo, `sshd` puede generar un log de error tipo `Invalid user root from ... port 52476` Fail2ban analiza el mensaje, identifica mediante el filtro que se trata de un fallo de autenticación y extrae la dirección IP. El filtro utiliza diferentes patrones de expresiones regulares porque OpenSSH genera mensajes distintos según el tipo de autenticación y motivo de rechazo. 
 
 Los filtros, como el de `sshd` disponen de diferentes niveles de detección:
-`normal`: detección convencional
-`ddos`: detecciones relacionadas con comportamientos anómalos de conexión compatibles con ataques de denegación de servicio.
-`extra`: incorpora patrones adicionales
-`aggressive`: combina los modos `extra` y `ddos`. 
+- `normal`: detección convencional
+- `ddos`: detecciones relacionadas con comportamientos anómalos de conexión compatibles con ataques de denegación de servicio.
+- `extra`: incorpora patrones adicionales
+- `aggressive`: combina los modos `extra` y `ddos`. 
 
 ![Extracto de sshd.conf](images/sshd.conf.png)
 
@@ -320,7 +321,7 @@ Ahora viene lo interesante, vamos a comprobar cómo reacciona fail2ban a intento
 
 En la captura podemos ver la detección de cinco intentos de autenticación con un usuario inexistente "admin" y el bloqueo automático de la dirección IP de origen mediante Fail2ban y nftables.
 
-### Conclusiones
+## Conclusiones
 
 La práctica ha permitido implementar y verificar la integración de Fail2ban con `nftables` en Debian 13, utilizando `systemd-journald` como fuente de eventos para la detección de intentos de autenticación SSH fallidos. Se ha comprobado el funcionamiento conjunto de `journald` y `rsyslog`, observando cómo ambos registran los eventos generados por OpenSSH, así como la independencia de Fail2ban respecto a los ficheros tradicionales de registro. Mediante una prueba controlada con un usuario inexistente "admin", se ha verificado que Fail2ban identifica los intentos fallidos mediante el filtro `sshd`, contabiliza las incidencias conforme a los umbrales configurados y ejecuta automáticamente la acción de bloqueo sobre nftables. Finalmente, se ha comprobado la incorporación de la dirección IP de origen al conjunto dinámico de bloqueo, demostrando la interacción entre el sistema de registro, el motor de detección de Fail2ban y el subsistema Netfilter del kernel Linux.
 
