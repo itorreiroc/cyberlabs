@@ -40,16 +40,16 @@ The main objective is to explore Linux internals, understand network protocols, 
 
 ### Network Analysis
 
-- [Wireshark – BTJA exercises](./BTJA/wireshark/ejercicio-BTJA/)
-- [tcpdump – BTJA exercises](./BTJA/tcpdump/)
+- [Wireshark – BTJA exercises](.network-analysis/BTJA/wireshark/ejercicio-BTJA/)
+- [tcpdump – BTJA exercises](.network-analysis/BTJA/tcpdump/)
 
 ### Network Security
 
-- [Netfilter and nftables](./nftables/)
+- [Netfilter and nftables](.network-security/nftables/)
 
 ### Host Security
 
-- [Fail2ban](./fail2ban/)
+- [Fail2ban](.host-security/fail2ban/)
 
 ## Technical Environment
 
@@ -67,18 +67,6 @@ The main objective is to explore Linux internals, understand network protocols, 
 - Netfilter
 - nftables
 - Fail2ban
-
-## Repository Structure
-
-```text
-Cyberlabs/
-├── BTJA/
-│   ├── tcpdump/
-│   └── wireshark/
-├── fail2ban/
-├── nftables/
-└── README.md
-```
 
 ## Methodology
 
