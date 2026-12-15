@@ -30,10 +30,10 @@ El orden de procesamiento de los archivos es el siguiente:
 Como hemos dicho, se procesan primero los archivos `.conf` y luego los archivos personalizados `.local`.
 
 Ejemplos de archivos personalizados:
-|--------------|--------------------------------|
-|`fail2ban.d/01_custom_log.conf`	|	Para usar una ruta de log diferente.
-|`jail.d/01_enable.conf`	|			Para activar una jaula especifica.
-|`jail.d/02_custom_port.conf`	|		Para personalizar puertos de una jaula.
+|---|---|
+|`fail2ban.d/01_custom_log.conf` | Para usar una ruta de log diferente |
+|`jail.d/01_enable.conf` | Para activar una jaula especifica |
+|`jail.d/02_custom_port.conf` | Para personalizar puertos de una jaula |
 
 Los archivos de configuración tienen secciones especificadas como `[nombre sección]` y parámetros del tipo `nombre = valor`. Los valores se pasan separados por espacios aunque también según el manual se pueden pasar con lineas indentadas.
 
@@ -98,7 +98,7 @@ port = 2244
 # Nombre del filtro
 filter = sshd
 
-# 
+# Sistema de logging
 backend = systemd
 ```
 
@@ -247,14 +247,14 @@ nft add element inet f2b-table addr-set-sshd { 203.0.113.45 }
 ```
 
 La tabla de fail2ban contiene estos elementos que merece la pena repasar sobre `nftables`:
-|-----------------|----------------------------------|
-|`inet f2b-table` |	Tabla independiente de Fail2ban.
-|`addr-set-sshd`  |	Conjunto de direcciones IPv4 bloqueadas por SSH.
-|`f2b-chain`	 | Cadena base que inspecciona el tráfico entrante.
-|`hook input`	| Procesa paquetes dirigidos al propio servidor.
-|`priority -1`	| Prioridad de ejecución de la cadena.
-|`@addr-set-sshd`	| Consulta de pertenencia al conjunto.
-|`reject`	| Rechazo de los paquetes que coinciden.
+|---|---|
+|`inet f2b-table` | Tabla independiente de Fail2ban |
+|`addr-set-sshd` | Conjunto de direcciones IPv4 bloqueadas por SSH |
+|`f2b-chain` | Cadena base que inspecciona el tráfico entrante |
+|`hook input` | Procesa paquetes dirigidos al propio servidor |
+|`priority -1` | Prioridad de ejecución de la cadena |
+|`@addr-set-sshd` | Consulta de pertenencia al conjunto |
+|`reject` | Rechazo de los paquetes que coinciden |
 
 La tabla `f2b-table` se crea bajo demanda, normalmente cuando se produce el primer bloqueo. Por eso, es normal que todavía no aparezca en `nft list ruleset` y no significa que Fail2ban esté fallando.
 
