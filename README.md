@@ -85,9 +85,7 @@ All experiments and practical exercises are conducted in controlled laboratory e
 
 ---
 
-\<p align="center">
-&#x20; \<strong>Learn · Experiment · Document · Improve\</strong>
-\</p>
+<p align="center"><strong>Learn · Experiment · Document · Improve</strong></p>
 
 
 
