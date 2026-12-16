@@ -42,6 +42,7 @@ The main objective is to explore Linux internals, understand network protocols, 
 
 - [Wireshark – BTJA exercises](network-analysis/BTJA/wireshark/ejercicio-BTJA/)
 - [tcpdump – BTJA exercises](network-analysis/BTJA/tcpdump/)
+- [Network Analysis Final Capstone - BTJA Security Blue Team/Centri](network-analysis/BTJA/network-analysis-capstone/)
 
 ### Network Security
 
