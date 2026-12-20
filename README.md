@@ -38,6 +38,11 @@ The main objective is to explore Linux internals, understand network protocols, 
 
 ## Technical Labs
 
+### System Administration
+
+- Building the Cyberlabs infrastructure
+	- [Preparing the virtualizating environment](sysadmin/VM-environment.md)
+
 ### Network Analysis
 
 - [Wireshark – BTJA exercises](network-analysis/BTJA/wireshark/ejercicio-BTJA/)
