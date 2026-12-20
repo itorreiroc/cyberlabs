@@ -41,7 +41,7 @@ The main objective is to explore Linux internals, understand network protocols, 
 ### System Administration
 
 - Building the Cyberlabs infrastructure
-	- [Preparing the virtualizating environment](sysadmin/VM-environment.md)
+	- [Preparing the environment](sysadmin/VM-environment.md)
 
 ### Network Analysis
 
