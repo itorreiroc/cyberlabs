@@ -1,114 +1,153 @@
+# Blue Team Junior Analyst - OSINT Challenge
 
-# BTJA - OSINT Challenge
+---
 
-## Welcome to the Course Challenge for our Introduction to OSINT course! We hope you have enjoyed the content so far, but now it’s time to put your skills to the test. In this challenge, you will need to complete three objectives:
+## Challenge Objectives
 
-- Identify any social-media accounts or websites used by the person-of-interest
-- Build up a profile of the person-of-interest
-- Find any evidence of malicious behaviour
+The objective of this challenge is to complete the following three tasks:
+
+- Identify any social media accounts or websites associated with the person of interest.
+- Build a profile of the person of interest using publicly available information.
+- Identify any evidence of potentially malicious activity.
 
 ## Challenge Scenario
 
-*You work for a law enforcement organisation, and you have been assigned to track a person-of-interest, that is believed to be associated with a hacking group that recently compromised a Managed Service Provider (MSP) and are trying to sell the stolen credentials on both the clear net and dark web. Another team is focusing on the dark web lead, so you have been tasked with using OSINT sources to build up a profile on the individual and attempt to locate any evidence that links them to the MSP breach and sale of account details. You have been provided with some information to start your investigation. You should use any of the sources or tools taught in this course, that you deem to be applicable and appropriate. We know that the email address used to register the Twitter account is fake, so do not include this in your report.*
+*You work for a law enforcement organisation and have been assigned to investigate a person of interest who is suspected of being associated with a hacking group that recently compromised a Managed Service Provider (MSP). The group is allegedly attempting to sell the stolen credentials on both the clear web and the dark web.
+
+Another team is focusing on the dark web investigation, so you have been tasked with using OSINT sources to build a profile of the individual and identify any evidence linking them to the MSP breach and the sale of compromised account credentials.
+
+You have been provided with some initial information to support your investigation. You should use any relevant sources and tools covered in this course that you consider appropriate for the task.
+
+We know that the email address used to register the subject's Twitter account is fake, so it must not be included in your report.*
 
 ## Resources
 
-Your manager has provided you with the following starting information:
+Your manager has provided the following initial information:
 
-    - Twitter handle used by actor: @sp1ritfyre
+- Twitter handle used by the subject: `@sp1ritfyre`
 
-You can download a list of the information you have been asked to retrieve about the subject (.txt file). You should use this to help you find the right information, ready to hand in during the Challenge Submission in the next lesson. This will help to keep you on track, and not gather information that is not relevant to the current investigation. See the “Tips and Advice” section below before starting.
+You can also download a list of the information you are expected to collect about the subject. Use this list as a guide throughout the investigation to ensure that you gather all the relevant information required for the final challenge submission.
 
-### Questions
+## Questions
 
-                                                           
-Investigation into MSP data breach. Clear web investigation team.
+**Investigation:** MSP Data Breach - Clear Web Investigation Team.
 
-===============================++===============================
+### Known Information
 
+- Twitter handle: `@sp1ritfyre`
 
-Known Info:
-=================
-Twitter Handle: @sp1ritfyre
+### Required Information
 
-Required Info:
-=================
-[1] First Name: **Sam**
-[2] Last Name: **Wood**
-[3] Age: **23**
-[4] Country: **United Kingdom**
-[5] Interests (5 minimum): **Security, Programming, Technology, Gaming, Photography, Camping**
-[6] Hacker's employer (company name): **PhilmanSecurityInc**
-[7] Hacker's position within company: **Junior Penetration Tester**
+- [1] First Name: **Sam**
+- [2] Last Name: **Wood**
+- [3] Age: **23**
+- [4] Country: **United Kingdom**
+- [5] Interests (minimum of 5): **Security, Programming, Technology, Gaming, Photography, Camping**
+- [6] Employer: **PhilmanSecurityInc**
+- [7] Position within the company: **Junior Penetration Tester**
 
-Online Presence:
-=================================
-[8] Self-Owned Website (Hacker owns the domain): **redhunt.net**
-[9] Other Websites (Person does not own the domain, such as blogs): **https://www.blogger.com/profile/16540060306570410038** **https://sp1ritfyrehackerstories.blogspot.com/**
+### Online Presence
 
-Evidence Collection:
-=================================
-[10] Any URLs of webpages that directly tie individual to MSP breach:
+- [8] Self-owned website (domain owned by the subject): **redhunt.net**
+- [9] Other websites (domains not owned by the subject, such as blogs):
+  - https://www.blogger.com/profile/16540060306570410038
+  - https://sp1ritfyrehackerstories.blogspot.com/
 
-Email Addresses Utilised:
-=================================
-[11] What email addresses have been used by the hacker? (2)  d1ved33p@gmail.com
+### Evidence Collection
 
-===============================++===============================
+- [10] URLs of webpages providing direct evidence linking the individual to the MSP breach:
 
-### Course of investigation
+### Email Addresses Utilised
 
-![X](images/tweeter.png)
+- [11] Email addresses used by the subject: **d1ved33p@gmail.com**
 
-I visited the X account which contains a link `cmVkaHVudC5uZXQK.xyz` which is coded in base64 according to the Challenge glues so i decoded it using the terminal:
+---
 
+## Investigation Methodology
+
+I started by visiting the subject's X account, which contained the following link:
+
+`cmVkaHVudC5uZXQK.xyz`
+
+![X account](images/tweeter.png)
+
+The link appeared to contain a Base64-encoded string. I therefore attempted to decode it using the following terminal command:
 
 ```bash
 echo cmVkaHVudC5uZXQK | base64 -d
 ```
 
-![base64](images/bas64url.png)
+![Base64 decoding](images/base64url.png)
 
-It results to be a domain name, redhunt.net so i use google dork mysite:redhunt.net and redhunt.net/login appeared:
+The decoded string revealed a domain name: `redhunt.net`.
 
-![redhunt](images/redhunt.png)
+I then used a Google search operator to identify indexed pages associated with this domain:
 
+```text
+site:redhunt.net
+```
 
-The web is made by sp1ritfyre according to the web.
+The search results included the following page: `redhunt.net/login`.
 
-![google](images/redhunt-2.png)
+![Redhunt website](images/redhunt.png)
 
-I searched "sp1ritfyre" using google dork too and I found a blogger profile.
+At the bottom of the website, I found a reference identifying `sp1ritfyre` as its creator. This provided an initial connection between the website and the X account under investigation.
 
-![blogger](images/blogger.png)
+![Website creator identification](images/redhunt-2.png)
 
-Using `curl` I retrieved the mail: `d1ved33p@gmail.com`
+I then searched Google for the username `sp1ritfyre` and discovered an associated Blogger profile.
 
-![correo](images/curl-mail.png)
+![Blogger profile](images/blogger.png)
 
-The blogger site includes an ubication that seems to be Hex coded so I decoded it in the terminal using `xxd`:
+Using `curl`, I inspected the publicly accessible page source and retrieved the following email address:
+
+`d1ved33p@gmail.com`
+
+![Email address extraction](images/curl-mail.png)
+
+While examining the Blogger profile, I noticed that the location field contained a hexadecimal-encoded string. I used the `xxd` command-line utility to decode it:
 
 ```bash
 echo -e "68747470733a2f2f73616d6d6965776f6f647365632e626c6f6773706f742e636f6d\n" | xxd -p -r
 ```
 
-It results to be a URL:https://sammiewoodsec.blogspot.com
+The decoded string revealed the following URL:
 
-Lets visit it
+`https://sammiewoodsec.blogspot.com`
 
-![blogspot](images/samwoodsec.png)
+I visited the website to investigate its contents.
 
-I can see the complete profile:
+![Blogger website](images/samwoodsec.png)
 
-![profile](images/profile.png)
+The website provided a more complete profile of the individual:
 
-An we can confirm the mail that we saw before.
+![Subject's profile](images/profile.png)
 
-![mailconfirmed](images/mailconfirm.png)
+I was also able to confirm the email address previously identified during the investigation.
 
-Browsing the site we can see the Thursday, June 27, 2019 entry that point the age and job:
+![Email address confirmation](images/mailconfirm.png)
 
-![job and age](images/job.png)
+Finally, while browsing the website, I found a blog entry dated **Thursday, June 27, 2019**, which provided information about the subject's age and professional background.
+
+![Employment and age information](images/job.png)
+
+---
+
+## Conclusion
+
+This investigation demonstrated how publicly available information can be collected and correlated to build a profile of a person of interest.
+
+Starting with a single X account, I was able to identify the subject's personal website, discover additional online profiles, retrieve an email address and establish connections between several online accounts.
+
+Throughout the investigation, I used different OSINT techniques and command-line tools, including Google search operators, Base64 decoding, hexadecimal decoding, `curl` and `xxd`. These techniques proved useful for uncovering information that was not immediately visible and identifying connections between different online sources.
+
+By correlating the information collected, I was able to identify the subject's name, age, country, interests, employer, professional position and associated online presence.
+
+However, although the investigation successfully established the subject's digital footprint and identified several connections between their online accounts, **I did not find any direct evidence linking the individual to the MSP data breach or the sale of stolen credentials.**
+
+This is an important distinction in OSINT investigations: establishing someone's identity and online presence does not, in itself, prove their involvement in malicious or criminal activity.
+
+Overall, this exercise reinforced the importance of systematic information gathering, data correlation and evidence validation when conducting OSINT investigations.
 
 
 
