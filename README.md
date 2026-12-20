@@ -52,6 +52,11 @@ The main objective is to explore Linux internals, understand network protocols, 
 
 - [Fail2ban](host-security/fail2ban/)
 
+### Blue Team Junior Analyst | Security Blue Team - Centri
+
+- [BTJA - OSINT](BTJA/OSINT/)
+- [BTJA - Steganography](BTJA/Steganography/)
+
 ## Technical Environment
 
 **Operating Systems**

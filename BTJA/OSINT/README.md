@@ -86,7 +86,7 @@ Using `curl` I retrieved the mail: `d1ved33p@gmail.com`
 
 ![correo](images/curl-mail.png)
 
-The blogger site includes an ubication that seems to be Hex coded so I decoded it in the terminal usin `xxd`:
+The blogger site includes an ubication that seems to be Hex coded so I decoded it in the terminal using `xxd`:
 
 ```bash
 echo -e "68747470733a2f2f73616d6d6965776f6f647365632e626c6f6773706f742e636f6d\n" | xxd -p -r
