@@ -61,6 +61,7 @@ The main objective is to explore Linux internals, understand network protocols, 
 
 - [BTJA - OSINT](BTJA/OSINT/)
 - [BTJA - Steganography](BTJA/Steganography/)
+- [BTJA - Forensics](BTJA/forensics/)
 
 ## Technical Environment
 
