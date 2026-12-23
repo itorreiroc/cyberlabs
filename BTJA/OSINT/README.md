@@ -12,21 +12,21 @@ The objective of this challenge is to complete the following three tasks:
 
 ## Challenge Scenario
 
-*You work for a law enforcement organisation and have been assigned to investigate a person of interest who is suspected of being associated with a hacking group that recently compromised a Managed Service Provider (MSP). The group is allegedly attempting to sell the stolen credentials on both the clear web and the dark web.
+>You work for a law enforcement organisation and have been assigned to investigate a person of interest who is suspected of being associated with a hacking group that recently compromised a Managed Service Provider (MSP). The group is allegedly attempting to sell the stolen credentials on both the clear web and the dark web.
 
-Another team is focusing on the dark web investigation, so you have been tasked with using OSINT sources to build a profile of the individual and identify any evidence linking them to the MSP breach and the sale of compromised account credentials.
+>Another team is focusing on the dark web investigation, so you have been tasked with using OSINT sources to build a profile of the individual and identify any evidence linking them to the MSP breach and the sale of compromised account credentials.
 
-You have been provided with some initial information to support your investigation. You should use any relevant sources and tools covered in this course that you consider appropriate for the task.
+>You have been provided with some initial information to support your investigation. You should use any relevant sources and tools covered in this course that you consider appropriate for the task.
 
-We know that the email address used to register the subject's Twitter account is fake, so it must not be included in your report.*
+>We know that the email address used to register the subject's Twitter account is fake, so it must not be included in your report.*
 
 ## Resources
 
-Your manager has provided the following initial information:
+>Your manager has provided the following initial information:
 
-- Twitter handle used by the subject: `@sp1ritfyre`
+>- Twitter handle used by the subject: `@sp1ritfyre`
 
-You can also download a list of the information you are expected to collect about the subject. Use this list as a guide throughout the investigation to ensure that you gather all the relevant information required for the final challenge submission.
+>You can also download a list of the information you are expected to collect about the subject. Use this list as a guide throughout the investigation to ensure that you gather all the relevant information required for the final challenge submission.
 
 ## Questions
 
