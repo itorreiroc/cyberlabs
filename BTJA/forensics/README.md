@@ -39,8 +39,8 @@ According to the information provided in the briefing, the most recently file on
 
 I found two files:
 
-- `Form1.jpg`
-- `Website Update Report 01_10_2019.eml`
+- **`Form1.jpg`**
+- **`Website Update Report 01_10_2019.eml`**
 
 `Form1.jpg`appears to be the attached file. However, after running the `file` command I discovered that it is actually a PNG file. 
 
@@ -54,10 +54,10 @@ The directory also contains and `.eml` which I confirmed that it is an email mes
 
 The email header contains the following information: 
 
-- Dated:  Tue 01 October 2019 17:17:18 +1000. 
-- Subject: 'Website Update Report 01/10/2019'
-- From: Price T <price.t@dicksonunited.com>
-- To: otnacask18491@outlook.com
+- **Date:**  Tue 01 October 2019 17:17:18 +1000. 
+- **Subject:** 'Website Update Report 01/10/2019'
+- **From:** Price T <price.t@dicksonunited.com>
+- **To:** otnacask18491@outlook.com
 
 ![email](images/websitereport-email.png)
 
@@ -70,7 +70,7 @@ There are eight files in this directory, including several PNG and JPEG files an
 
 ![mp3](images/file-mp3.png)
 
-First, I renamed the file from `desk stock img.mp3` to `desk stock img.mp3.jpg`. I then tried to extract hidden data using the `steghide` tool the password `password` but the attempt was unsuccesful. 
+First, I renamed the file from `desk stock img.mp3` to `desk stock img.mp3.jpg`. I then tried to extract hidden data using the `steghide` tool using the password `password` but the attempt was unsuccesful. 
 
 ![steghide-mp3](images/steghide-mp3file.png)
 
@@ -80,7 +80,7 @@ I used the `password` password to succesfully extract the hidden file.
 
 The extracted file is an ASCII plain-text file containing 293 lines. It appears to be a list of passwords.
 
-I found the flag {2-4} in the fist line *
+**I found the flag {2-4} in the fist line**
 
 ![pwds](images/passwords-file.png)
 
@@ -116,7 +116,7 @@ Lets have a look on it.
 
 ![todolist](images/todolist-file.png)
 
-- WAF on OS Detection Nmap Scan.txt: An ASCII plain-text file containing the results of the Nmap scan.
+- **WAF on OS Detection Nmap Scan.txt**: An ASCII plain-text file containing the results of the Nmap scan.
 
 The `/finished webpages/` directory is empty.
 
@@ -153,16 +153,16 @@ After extracting the archive, I inspected its contents and confirmed that it con
 
 This directory contains two directories: 
 
-- '/Week 10/' 
-- '/Week 9/'
+- **`/Week 10/`** 
+- **`/Week 9/`**
 
-No hidden files found.
+I did not found any hidden files.
 
-I looked in the 'Week 9' directory which contains an ASCII plain-text file named Friday. This file contains notes about the employee working day:
+I looked in the `/Week 9/` directory which contains an ASCII plain-text file named `Friday`. This file contains notes about the employee working day:
 
 ![friday](images/Friday-file.png)
 
-Next I moved on to the 'Week 10' which contains two files:
+Next I moved on to the `/Week 10/` which contains two files:
 
 - **tue**: An ASCII text file containing notes about the work. The employee looks upset about the job.
 - **posidon.xml**: The `file` command revealed that this file is actually a PNG image rather than an XML document.
@@ -179,7 +179,7 @@ Finally I found the final flag {4-4}.
 
 It was located in the `WebDev work/unfinished webpages/templatemo_508_power/css/` directory.
 
-A file named `bootstrap.min.abc` caught my attention. It was located inside a directory named css, and its filename suggested that it might be related to a Bootstrap stylesheet.
+A file named `bootstrap.min.abc` caught my attention. It was located inside a directory named `/css/`, and its filename suggested that it might be related to a Bootstrap stylesheet.
 
 I opened the file with a image viewer and discovered that it contained personal information about another employee named Colin Adrews.
 
